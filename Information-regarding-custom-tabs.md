@@ -119,6 +119,78 @@ Simulate keybind presses (not yet implemented).
 }
 ```
 
+### 5. Patchouli Integration
+
+  ModTabs includes comprehensive support for
+  https://github.com/VazkiiMods/Patchouli guidebooks.
+
+  Features
+
+  - Native Patchouli API Integration: Uses Patchouli's official API for
+  seamless book opening
+  - Automatic Icon Detection: Displays the actual book item as the tab icon        
+  - Intelligent Fallback System: Falls back to item simulation if Patchouli API    
+   is unavailable
+
+  Usage
+
+  Create a JSON file in config/modtabs/custom_tabs/ with the following
+  structure:
+```
+  {
+    "tabId": "my_patchouli_book",
+    "enabled": true,
+    "icon": {
+      "item": "mymod:guide_book",
+      "fallbackItem": "minecraft:book",
+      "patchouliBook": "mymod:guide_book",
+      "scale": 1.0
+    },
+    "tooltip": "My Mod Guide",
+    "order": 50,
+    "action": {
+      "type": "open_patchouli_book",
+      "bookId": "mymod:guide_book"
+    },
+    "requiredMods": [
+      "patchouli",
+      "mymod"
+    ]
+  }
+```
+  Configuration Options
+
+  - patchouliBook: (Optional) Specifies the Patchouli book ID for icon
+  generation
+  - bookId: The ResourceLocation ID of the Patchouli book (format:
+  namespace:book_name)
+  - fallbackItem: Item to display if the Patchouli book icon cannot be loaded      
+
+  Examples
+
+  Ars Nouveau Integration
+```
+  {
+    "tabId": "ars_nouveau_worn_notebook",
+    "enabled": true,
+    "icon": {
+      "item": "ars_nouveau:worn_notebook",
+      "fallbackItem": "minecraft:book",
+      "patchouliBook": "ars_nouveau:worn_notebook"
+    },
+    "tooltip": "Ars Nouveau - Worn Notebook",
+    "order": 45,
+    "action": {
+      "type": "open_patchouli_book",
+      "bookId": "ars_nouveau:worn_notebook"
+    },
+    "requiredMods": [
+      "patchouli",
+      "ars_nouveau"
+    ]
+  }
+```
+
 ## Examples
 
 ### Mod Guidebook Tab
